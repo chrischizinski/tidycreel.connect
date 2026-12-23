@@ -37,7 +37,7 @@ jobs:
       - uses: ./.github/actions/harden-apt
         if: runner.os == 'Linux'
 
-      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
 
       # Install ODBC driver manager and SQL Server driver so creel_check_driver()
       # and odbc-dependent tests can run. Tests already skip gracefully via
@@ -76,7 +76,7 @@ jobs:
           sudo apt-get update -qq
           ACCEPT_EULA=Y sudo apt-get install -y msodbcsql18 unixodbc-dev
 
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         timeout-minutes: 20
         with:
           r-version: ${{ matrix.config.r }}
@@ -85,12 +85,12 @@ jobs:
       # tidycreel comes from its GitHub main branch (DESCRIPTION Remotes), not
       # CRAN, so connect is checked against the tidycreel it will meet next,
       # as it was when both lived in one repository and CI installed `..`.
-      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           extra-packages: any::rcmdcheck
           needs: check
 
-      - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/check-r-package@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           upload-snapshots: true
           error-on: '"error"'
